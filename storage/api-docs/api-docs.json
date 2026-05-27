@@ -1,0 +1,524 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Gestión de Productos API",
+    "version": "1.0.0",
+    "description": "API REST para gestionar proveedores, categorías y productos"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8000/api/v1",
+      "description": "API MVC Original"
+    },
+    {
+      "url": "http://localhost:8000/api/v1/clean-architecture",
+      "description": "API Clean Architecture"
+    }
+  ],
+  "paths": {
+    "/providers": {
+      "get": {
+        "summary": "List providers",
+        "tags": ["Providers"],
+        "operationId": "listProviders",
+        "responses": {
+          "200": {
+            "description": "Provider list"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create provider",
+        "tags": ["Providers"],
+        "operationId": "createProvider",
+        "responses": {
+          "201": {
+            "description": "Provider created"
+          }
+        }
+      }
+    },
+    "/providers/{id}": {
+      "get": {
+        "summary": "Get provider",
+        "tags": ["Providers"],
+        "operationId": "getProvider",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Provider details"
+          }
+        }
+      },
+      "put": {
+        "summary": "Update provider",
+        "tags": ["Providers"],
+        "operationId": "updateProvider",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Provider updated"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete provider",
+        "tags": ["Providers"],
+        "operationId": "deleteProvider",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Provider deleted"
+          }
+        }
+      }
+    },
+    "/categories": {
+      "get": {
+        "summary": "List categories",
+        "tags": ["Categories"],
+        "operationId": "listCategories",
+        "responses": {
+          "200": {
+            "description": "Category list"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create category",
+        "tags": ["Categories"],
+        "operationId": "createCategory",
+        "responses": {
+          "201": {
+            "description": "Category created"
+          }
+        }
+      }
+    },
+    "/categories/{id}": {
+      "get": {
+        "summary": "Get category",
+        "tags": ["Categories"],
+        "operationId": "getCategory",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Category details"
+          }
+        }
+      },
+      "put": {
+        "summary": "Update category",
+        "tags": ["Categories"],
+        "operationId": "updateCategory",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Category updated"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete category",
+        "tags": ["Categories"],
+        "operationId": "deleteCategory",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Category deleted"
+          }
+        }
+      }
+    },
+    "/products": {
+      "get": {
+        "summary": "List products",
+        "tags": ["Products"],
+        "operationId": "listProducts",
+        "responses": {
+          "200": {
+            "description": "Product list"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create product",
+        "tags": ["Products"],
+        "operationId": "createProduct",
+        "responses": {
+          "201": {
+            "description": "Product created"
+          }
+        }
+      }
+    },
+    "/products/{id}": {
+      "get": {
+        "summary": "Get product",
+        "tags": ["Products"],
+        "operationId": "getProduct",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Product details"
+          }
+        }
+      },
+      "put": {
+        "summary": "Update product",
+        "tags": ["Products"],
+        "operationId": "updateProduct",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Product updated"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete product",
+        "tags": ["Products"],
+        "operationId": "deleteProduct",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Product deleted"
+          }
+        }
+      }
+    },
+    "/clean-architecture/providers": {
+      "get": {
+        "summary": "List providers (Clean Architecture)",
+        "tags": ["Providers (CA)"],
+        "operationId": "listProvidersCA",
+        "responses": {
+          "200": {
+            "description": "Provider list"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create provider (Clean Architecture)",
+        "tags": ["Providers (CA)"],
+        "operationId": "createProviderCA",
+        "responses": {
+          "201": {
+            "description": "Provider created"
+          }
+        }
+      }
+    },
+    "/clean-architecture/providers/{id}": {
+      "get": {
+        "summary": "Get provider (Clean Architecture)",
+        "tags": ["Providers (CA)"],
+        "operationId": "getProviderCA",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Provider details"
+          }
+        }
+      },
+      "put": {
+        "summary": "Update provider (Clean Architecture)",
+        "tags": ["Providers (CA)"],
+        "operationId": "updateProviderCA",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Provider updated"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete provider (Clean Architecture)",
+        "tags": ["Providers (CA)"],
+        "operationId": "deleteProviderCA",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Provider deleted"
+          }
+        }
+      }
+    },
+    "/clean-architecture/categories": {
+      "get": {
+        "summary": "List categories (Clean Architecture)",
+        "tags": ["Categories (CA)"],
+        "operationId": "listCategoriesCA",
+        "responses": {
+          "200": {
+            "description": "Category list"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create category (Clean Architecture)",
+        "tags": ["Categories (CA)"],
+        "operationId": "createCategoryCA",
+        "responses": {
+          "201": {
+            "description": "Category created"
+          }
+        }
+      }
+    },
+    "/clean-architecture/categories/{id}": {
+      "get": {
+        "summary": "Get category (Clean Architecture)",
+        "tags": ["Categories (CA)"],
+        "operationId": "getCategoryCA",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Category details"
+          }
+        }
+      },
+      "put": {
+        "summary": "Update category (Clean Architecture)",
+        "tags": ["Categories (CA)"],
+        "operationId": "updateCategoryCA",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Category updated"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete category (Clean Architecture)",
+        "tags": ["Categories (CA)"],
+        "operationId": "deleteCategoryCA",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Category deleted"
+          }
+        }
+      }
+    },
+    "/clean-architecture/products": {
+      "get": {
+        "summary": "List products (Clean Architecture)",
+        "tags": ["Products (CA)"],
+        "operationId": "listProductsCA",
+        "responses": {
+          "200": {
+            "description": "Product list"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create product (Clean Architecture)",
+        "tags": ["Products (CA)"],
+        "operationId": "createProductCA",
+        "responses": {
+          "201": {
+            "description": "Product created"
+          }
+        }
+      }
+    },
+    "/clean-architecture/products/{id}": {
+      "get": {
+        "summary": "Get product (Clean Architecture)",
+        "tags": ["Products (CA)"],
+        "operationId": "getProductCA",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Product details"
+          }
+        }
+      },
+      "put": {
+        "summary": "Update product (Clean Architecture)",
+        "tags": ["Products (CA)"],
+        "operationId": "updateProductCA",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Product updated"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete product (Clean Architecture)",
+        "tags": ["Products (CA)"],
+        "operationId": "deleteProductCA",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Product deleted"
+          }
+        }
+      }
+    }
+  }
+}
